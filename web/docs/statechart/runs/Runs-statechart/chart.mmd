@@ -1,0 +1,79 @@
+---
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  %% second model (fix): the fix
+  classDef plainFixed fill:#f4f6f7,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group0 fill:#d1f2eb,stroke:#697976,color:#1b2631
+  classDef group0Fixed fill:#d1f2eb,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group1 fill:#d6eaf8,stroke:#6b757c,color:#1b2631
+  classDef group1Fixed fill:#d6eaf8,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group2 fill:#f2d7d5,stroke:#796c6b,color:#1b2631
+  classDef group2Fixed fill:#f2d7d5,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group3 fill:#e8daef,stroke:#746d78,color:#1b2631
+  classDef group3Fixed fill:#e8daef,stroke:#1e8449,stroke-width:4px,color:#145a32
+  state "Legend" as legend {
+    state "Idle" as legendGroup0
+    state "Run live" as legendGroup1
+    state "API down" as legendGroup2
+    state "Process gone" as legendGroup3
+    state "Fixed or new with the fix" as legendFixed
+  }
+  class legendGroup0 group0
+  class legendGroup1 group1
+  class legendGroup2 group2
+  class legendGroup3 group3
+  class legendFixed plainFixed
+  state "Panel" as g0 {
+    state "Packing" as s0
+    state "Packing · pill pulses" as s1
+    state "Packing · server: Failed" as s2
+    state "Scraping" as s3
+    state "Scraping · its process is<br/>gone" as s4
+    state "Scraping · pill pulses" as s5
+    state "Scraping · pill pulses ·<br/>API down, not noticed yet" as s6
+    state "Scraping · pill pulses ·<br/>screen says API not<br/>reachable" as s7
+    state "no run" as s8
+    state "no run · Starting…" as s9
+    state "no run · Starting… (score<br/>only)" as s10
+    state "no run · Starting… ·<br/>server: Scraping" as s11
+    state "no run · server: Packing" as s12
+    state "no run · server: Scraping" as s13
+    state "no run · server: Scraping<br/>· second start refused<br/>(409)" as s14
+  }
+  [*] --> s8
+  s8 --> s9 : you click Run all
+  s8 --> s10 : you click Score only (no<br/>scrape)
+  s9 --> s13 : the start request returns
+  s10 --> s12 : the start returns, the run<br/>skips the scrape
+  s13 --> s11 : you click Run all
+  s13 --> s5 : after 15 s, the live poll<br/>returns
+  s13 --> s3 : the run list refetches
+  s12 --> s0 : the run list refetches
+  s11 --> s14 : the start request returns
+  s5 --> s6 : the API goes down
+  s3 --> s4 : the run's process stops<br/>(Ctrl+C, a reload, a crash)
+  s6 --> s7 : after 2 s, the live poll fails
+  s0 --> s2 : scoring fails (no scorer key)
+  s9 --> s5 : with the fix, the start<br/>request returns
+  s10 --> s1 : with the fix, the start<br/>returns, the run skips the<br/>scrape
+  s4 --> s4 : after 15 s, the live poll<br/>returns
+  s2 --> s2 : after 15 s, the live poll<br/>returns
+  class s0 group1Fixed
+  class s1 group1
+  class s2 group0Fixed
+  class s3 group1Fixed
+  class s4 group3Fixed
+  class s5 group1
+  class s6 group2
+  class s7 group2Fixed
+  class s8 group0
+  class s9 group0
+  class s10 group0
+  class s11 group1
+  class s12 group1
+  class s13 group1
+  class s14 group1Fixed

@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/azeret-mono/wght.css";
+@import "./styles/tokens.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-mute: var(--mute);
+  --color-selected: var(--selected);
+  --color-selected-ink: var(--selected-ink);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-data: var(--data);
+  --color-violet: var(--violet);
+  --color-rail: var(--rail);
+  --color-ok-ink: var(--ok-ink);
+  --color-gold: var(--gold);
+  --color-amber: var(--amber);
+  --color-ok: var(--ok);
+  --color-fail: var(--fail);
+  --color-bar: var(--bar);
+  --color-row-hover: var(--row-hover);
+  --color-row-selected: var(--row-selected);
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Azeret Mono Variable", "Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Type scale (pro-ERP rule): 12, 13, 14, 16, 20 only. */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--selected);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::selection {
+  background: var(--selected);
+  color: var(--selected-ink);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--bg); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Wide display face for headings and big numerals (Ops Deck signature). */
+.wide { font-stretch: 125%; }
+.display-num {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.label-wide {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Status lamp: a dot in the colour of its role, with a soft ring. --tone sets the colour. */
+.lamp {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--tone, var(--dim));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tone, var(--dim)) 18%, transparent);
+}
+.lamp-live { animation: lamp 2.4s ease-in-out infinite; }
+@keyframes lamp { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--tone, var(--dim)) 10%, transparent); } }
+
+/* Priority panel header: a tone wash, faint CRT scanlines. Only Decide, Unblock and Follow up use it. */
+.lamp-head {
+  position: relative;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--tone, var(--dim)) 10%, transparent), transparent 60%), var(--card);
+}
+.lamp-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lamp-head::after { display: none; }
+}
+
+
+/* A tone wash without scanlines: for panels that are not Decide, Unblock or Follow up. */
+.tone-head {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--tone, var(--dim)) 8%, transparent), transparent 55%), var(--card);
+}
+
+/* Panel title with a status lamp in front. --tone colours the lamp (dim by default). */
+.panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 650;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.panel-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--tone, var(--dim));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tone, var(--dim)) 16%, transparent);
+}
+
+/* Ops Deck panel: the one card shape for dashboard and map panels. */
+.pos-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.pos-panel > header:first-child { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+
+/* System map. --h is the replay heat of a node (0..1), set per frame. */
+.map-grp { fill: color-mix(in oklab, var(--panel) 60%, transparent); stroke: var(--line); stroke-dasharray: 2 4; }
+.map-grp-l { fill: var(--dim); font: 650 10.5px var(--font-sans); font-stretch: 125%; letter-spacing: .12em; text-transform: uppercase; }
+.map-grp-n { fill: var(--mute); font: 400 10.5px var(--font-sans); }
+.map-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.25; }
+.map-edge.is-dash { stroke-dasharray: 4 4; }
+.map-edge.is-off { stroke-opacity: .5; }
+.map-trail { fill: none; stroke: var(--selected); stroke-width: 2.5; stroke-linecap: round; stroke-opacity: 0; pointer-events: none; }
+.map-e-lab { fill: var(--dim); font: 500 10.5px var(--font-mono); }
+.map-node { cursor: pointer; outline: none; --h: 0; }
+.map-node .box {
+  fill: color-mix(in oklab, var(--selected) calc(var(--h) * 26%), var(--card-2));
+  stroke: color-mix(in oklab, var(--selected) calc(var(--h) * 100%), var(--line-strong));
+  stroke-width: 1;
+}
+.map-node.is-hot .box { filter: drop-shadow(0 0 calc(var(--h) * 10px) color-mix(in oklab, var(--selected) 70%, transparent)); }
+.map-node:hover .box { stroke: var(--ink); stroke-width: 1.5; }
+.map-node:focus-visible .box { stroke: var(--focus); stroke-width: 2; }
+.map-node.is-sel .box { stroke: var(--selected); stroke-width: 2; }
+.map-node.is-off .box { fill: transparent; stroke-dasharray: 3 3; }
+.map-node.is-fail .box { stroke: var(--fail); fill: color-mix(in oklab, var(--fail) calc(8% + var(--h) * 24%), var(--card-2)); }
+.map-node .tick { fill: var(--tone); }
+/* Node body: HTML inside the box, so the label gives way and the count never moves or overlaps. */
+.map-node .n-body {
+  display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px 0 14px; box-sizing: border-box; pointer-events: none;
+}
+.map-node .n-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.map-node .n-l, .map-node .n-s { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.map-node .n-l { color: var(--ink); font: 600 12.5px var(--font-sans); }
+.map-node .n-s { color: var(--dim); font: 400 10.5px var(--font-sans); }
+.map-node .n-c {
+  flex-shrink: 0; color: var(--ink); font: 650 17px var(--font-sans); font-stretch: 125%; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.map-node .n-c.is-tone { color: var(--tone); }
+.map-node.is-off .n-l, .map-node.is-off .n-c { color: var(--dim); }
+/* Replay lamps: queued nodes wait dim, running ones pulse in the accent, done ones settle. */
+.map-node .n-lamp { fill: var(--line-strong); }
+.map-node[data-lamp="queued"] { opacity: .55; }
+.map-node[data-lamp="skipped"] { opacity: .4; }
+.map-node[data-lamp="running"] .box { stroke: var(--selected); stroke-width: 1.75; }
+.map-node[data-lamp="running"] .n-lamp { fill: var(--selected); animation: map-lamp 1s ease-in-out infinite; }
+.map-node[data-lamp="done"] .n-lamp { fill: var(--ok); }
+.map-node[data-lamp="failed"] .box { stroke: var(--fail); }
+.map-node[data-lamp="failed"] .n-lamp { fill: var(--fail); }
+@keyframes map-lamp { 50% { opacity: .35; } }
+/* Replay scrubber in the accent colour. */
+.map-scrub { accent-color: var(--selected); }
+
+
+/* One visible focus ring for every interactive element, rows included. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* The palette field shows focus on its row border instead (focus-within). */
+.palette-input:focus-visible { outline: none; }
+tr:focus-visible {
+  outline-offset: -2px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--selected) 55%, transparent); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.live-pulse {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+/* History diagram: the winning wire flows; a replayed call fades in. Both stop under reduced motion. */
+@keyframes wire-flow {
+  to { stroke-dashoffset: -32; }
+}
+.wire-flow {
+  stroke-dasharray: 10 6;
+  animation: wire-flow 0.9s linear infinite;
+}
+@keyframes history-in {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+.history-in {
+  animation: history-in 0.35s ease-out;
+}
+.jev-glow {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--selected) 60%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-flow {
+    stroke-dasharray: none;
+  }
+  .lamp-head::after { display: none; }
+  .map-node[data-lamp="running"] .n-lamp { animation: none; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* JEV batch flow (routes/history/JevFlow.tsx): neon boxes, static tracks, rolling counters. */
+.flow-stage { background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--violet) 7%, transparent), transparent 70%), var(--panel); }
+.flow-track { fill: none; stroke: color-mix(in oklab, var(--selected) 45%, transparent); stroke-width: 1.2; }
+.flow-track-glow { fill: none; stroke: color-mix(in oklab, var(--selected) 10%, transparent); stroke-width: 7; }
+.flow-track.is-tone { stroke: color-mix(in oklab, var(--tone) 50%, transparent); }
+.flow-track-glow.is-tone { stroke: color-mix(in oklab, var(--tone) 12%, transparent); }
+.flow-box-rect {
+  fill: color-mix(in oklab, var(--tone) 7%, var(--card));
+  stroke: var(--tone);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--tone) 45%, transparent));
+}
+.flow-box.is-hub .flow-box-rect { stroke-width: 2; filter: drop-shadow(0 0 12px color-mix(in oklab, var(--tone) 60%, transparent)); }
+.flow-box.is-hub.is-hot .flow-box-rect { filter: drop-shadow(0 0 20px color-mix(in oklab, var(--tone) 80%, transparent)); }
+.flow-box-body { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; font-family: var(--font-mono); }
+.flow-hub-body { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: var(--font-mono); }
+.flow-hub-l { font-family: var(--font-sans); font-size: 34px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink); text-shadow: 0 0 14px color-mix(in oklab, var(--tone) 80%, transparent); }
+.flow-l { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flow-s { font-size: 11px; color: var(--dim); white-space: nowrap; }
+.flow-n { font-size: 20px; color: var(--ink); }
+.flow-big { font-size: 38px; font-weight: 600; color: var(--tone); text-shadow: 0 0 12px color-mix(in oklab, var(--tone) 60%, transparent); }
+.roll { display: inline-flex; line-height: 1; }
+.roll-col { display: inline-block; height: 1em; overflow: hidden; }
+.roll-strip { display: flex; flex-direction: column; height: 10em; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.roll-strip > span { height: 1em; }
+.roll.is-fast .roll-strip { transition: none; }
+.flow-stage[data-reduced] .flow-box-rect,
+.flow-stage[data-reduced] .flow-hub-l,
+.flow-stage[data-reduced] .flow-big { filter: none; text-shadow: none; }
+.flow-stage[data-reduced] .flow-track-glow { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roll-strip { transition: none; }
+}

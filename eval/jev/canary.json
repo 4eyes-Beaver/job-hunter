@@ -1,0 +1,41 @@
+{
+ "about": "Golden jobs for the stability canary (run_health.canary). Two of each label (Y, B, N) from labels.json, test split first, then by ref_id. Change this set only on purpose: delete database/canary_baseline.json after a change so the next run records a new baseline.",
+ "jobs": [
+  {
+   "ref_id": "7874236da3749361",
+   "label": "Y",
+   "title": "Finance Excellence, Automation and AI Lead",
+   "company": "Ampcontrol"
+  },
+  {
+   "ref_id": "4479471821",
+   "label": "Y",
+   "title": "IP Operations Business Analyst",
+   "company": "Griffith Hack"
+  },
+  {
+   "ref_id": "4479444988",
+   "label": "B",
+   "title": "Transformation Product Owner",
+   "company": "Aware Super"
+  },
+  {
+   "ref_id": "4482434187",
+   "label": "B",
+   "title": "National Freight and Logistics Manager",
+   "company": "Davidson"
+  },
+  {
+   "ref_id": "16051b871aead31d",
+   "label": "N",
+   "title": "Business Development Manager",
+   "company": "Vivanti Consulting "
+  },
+  {
+   "ref_id": "1c43ea0234136337",
+   "label": "N",
+   "title": "Senior Change Manager",
+   "company": "Westpac Group"
+  }
+ ]
+}

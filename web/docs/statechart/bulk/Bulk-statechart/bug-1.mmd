@@ -1,0 +1,39 @@
+---
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  %% second model (fix): the fix
+  classDef plainFixed fill:#f4f6f7,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group0 fill:#d1f2eb,stroke:#697976,color:#1b2631
+  classDef group0Path fill:#d1f2eb,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  classDef group1 fill:#fdebd0,stroke:#7f7668,color:#1b2631
+  classDef group1Fixed fill:#fdebd0,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group1Path fill:#fdebd0,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  state "Legend" as legend {
+    state "Settled" as legendGroup0
+    state "Change pending" as legendGroup1
+    state "Fixed or new with the fix" as legendFixed
+  }
+  class legendGroup0 group0
+  class legendGroup1 group1
+  class legendFixed plainFixed
+  state "Passed row" as g0 {
+    state "Passed, New row: New" as s0
+    state "Passed, New row: New · 1<br/>change pending" as s1
+    state "Passed, New row: New · 1<br/>change pending · Unlock on" as s2
+    state "Passed, New row: New · 2<br/>changes pending · Unlock<br/>on" as s3
+    state "Passed, New row: New ·<br/>Unlock on" as s4
+  }
+  [*] --> s0
+  s0 --> s4 : 1. you turn Unlock on
+  s4 --> s2 : 2. you press P on the New row
+  s2 --> s3 : 3. you press P on the New row
+  s4 --> s1 : with the fix, you press P on<br/>the New row
+  class s0 group0Path
+  class s1 group1Path
+  class s2 group1Path
+  class s3 group1Fixed
+  class s4 group0Path

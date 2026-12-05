@@ -1,0 +1,40 @@
+---
+title: "Job status in the register, bug 1"
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  classDef plainWrong fill:#f4f6f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group0 fill:#eef2f7,stroke:#77797c,color:#1b2631
+  classDef group0Path fill:#eef2f7,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  classDef group2 fill:#f1f1f1,stroke:#797979,color:#1b2631
+  classDef group2Wrong fill:#f1f1f1,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group3 fill:#e8e8e8,stroke:#747474,color:#1b2631
+  classDef group3Path fill:#e8e8e8,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  state "Legend" as legend {
+    state "Not reviewed" as legendGroup0
+    state "Skipped by JEV or you" as legendGroup2
+    state "Passed" as legendGroup3
+    state "Breaks a rule" as legendWrong
+  }
+  class legendGroup0 group0
+  class legendGroup2 group2
+  class legendGroup3 group3
+  class legendWrong plainWrong
+  state "New" as s0
+  state "New, scoring in progress" as s1
+  state "Not in the register" as s2
+  state "Passed, scoring in<br/>progress" as s3
+  state "Skip, you had marked<br/>Passed" as s4
+  [*] --> s2
+  s2 --> s0 : 1. the scrape finds the<br/>listing
+  s0 --> s1 : 2. you click Auto-score
+  s1 --> s3 : 3. you click Passed
+  s3 --> s4 : 4. the scorer imports score 0
+  class s0 group0Path
+  class s1 group0Path
+  class s2 group0Path
+  class s3 group3Path
+  class s4 group2Wrong

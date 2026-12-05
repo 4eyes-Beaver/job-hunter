@@ -1,0 +1,164 @@
+---
+title: "Job status in the register"
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  classDef plainWrong fill:#f4f6f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group0 fill:#eef2f7,stroke:#77797c,color:#1b2631
+  classDef group0Wrong fill:#eef2f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group1 fill:#fff4cc,stroke:#807a66,color:#1b2631
+  classDef group1Wrong fill:#fff4cc,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group2 fill:#f1f1f1,stroke:#797979,color:#1b2631
+  classDef group2Wrong fill:#f1f1f1,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group3 fill:#e8e8e8,stroke:#747474,color:#1b2631
+  classDef group4 fill:#dff3e4,stroke:#707a72,color:#1b2631
+  classDef group4Wrong fill:#dff3e4,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group5 fill:#f3e3f7,stroke:#7a727c,color:#1b2631
+  state "Legend" as legend {
+    state "Not reviewed" as legendGroup0
+    state "Waiting for you" as legendGroup1
+    state "Skipped by JEV or you" as legendGroup2
+    state "Passed" as legendGroup3
+    state "Application live" as legendGroup4
+    state "Closed" as legendGroup5
+    state "Breaks a rule" as legendWrong
+  }
+  class legendGroup0 group0
+  class legendGroup1 group1
+  class legendGroup2 group2
+  class legendGroup3 group3
+  class legendGroup4 group4
+  class legendGroup5 group5
+  class legendWrong plainWrong
+  state "Applied again, first<br/>Applied stamp over 14 days<br/>old" as s0
+  state "Applied, over 14 days" as s1
+  state "Applied, under 14 days" as s2
+  state "Applied, under 14 days,<br/>scoring in progress" as s3
+  state "Apply" as s4
+  state "Apply, Applied stamp over<br/>14 days old, you had<br/>marked Applied" as s5
+  state "Apply, Applied stamp over<br/>14 days old, you had<br/>marked Passed" as s6
+  state "Apply, Applied stamp over<br/>14 days old, you had<br/>marked Pending Review" as s7
+  state "Apply, you had marked<br/>Passed" as s8
+  state "Apply, you had marked<br/>Pending Review" as s9
+  state "Interview" as s10
+  state "Interview, Applied stamp<br/>over 14 days old" as s11
+  state "Interview, Applied stamp<br/>under 14 days old" as s12
+  state "New" as s13
+  state "New, Applied stamp over 14<br/>days old, you had marked<br/>Applied" as s14
+  state "New, Applied stamp over 14<br/>days old, you had marked<br/>Passed" as s15
+  state "New, Applied stamp over 14<br/>days old, you had marked<br/>Pending Review" as s16
+  state "New, scoring in progress" as s17
+  state "New, you had marked Passed" as s18
+  state "New, you had marked<br/>Pending Review" as s19
+  state "No Reply after applied" as s20
+  state "No Reply after applied,<br/>you marked Applied under<br/>14 days ago" as s21
+  state "Not in the register" as s22
+  state "Passed" as s23
+  state "Passed, Applied stamp over<br/>14 days old" as s24
+  state "Passed, Applied stamp<br/>under 14 days old" as s25
+  state "Passed, scoring in<br/>progress" as s26
+  state "Pending Review" as s27
+  state "Pending Review, Applied<br/>stamp over 14 days old" as s28
+  state "Pending Review, Applied<br/>stamp over 14 days old,<br/>you had marked Applied" as s29
+  state "Pending Review, Applied<br/>stamp over 14 days old,<br/>you had marked Passed" as s30
+  state "Pending Review, Applied<br/>stamp under 14 days old" as s31
+  state "Pending Review, scoring in<br/>progress" as s32
+  state "Pending Review, you had<br/>marked Passed" as s33
+  state "Rejected, Applied stamp<br/>over 14 days old" as s34
+  state "Rejected, Applied stamp<br/>under 14 days old" as s35
+  state "Skip" as s36
+  state "Skip, Applied stamp over<br/>14 days old, you had<br/>marked Applied" as s37
+  state "Skip, Applied stamp over<br/>14 days old, you had<br/>marked Passed" as s38
+  state "Skip, Applied stamp over<br/>14 days old, you had<br/>marked Pending Review" as s39
+  state "Skip, you had marked<br/>Passed" as s40
+  state "Skip, you had marked<br/>Pending Review" as s41
+  [*] --> s22
+  s22 --> s13 : the scrape finds the listing
+  s13 --> s27 : you click Pending Review
+  s13 --> s23 : you click Passed
+  s13 --> s2 : you click Applied
+  s13 --> s10 : you click Interview
+  s13 --> s35 : you click Rejected
+  s13 --> s17 : you click Auto-score
+  s13 --> s4 : you import Chat scores with<br/>apply-status (Apply)
+  s13 --> s36 : you import Chat scores with<br/>apply-status (Skip) or you<br/>drop the old score CSV (score<br/>0)
+  s2 --> s12 : you click Interview
+  s2 --> s31 : you unlock and set Pending<br/>Review
+  s2 --> s25 : you unlock and set Passed
+  s2 --> s1 : 14 days pass
+  s35 --> s34 : 14 days pass
+  s17 --> s32 : you click Pending Review
+  s17 --> s26 : you click Passed
+  s17 --> s3 : you click Applied
+  s12 --> s11 : 14 days pass
+  s31 --> s28 : 14 days pass
+  s25 --> s24 : 14 days pass
+  s1 --> s20 : you open Analytics
+  s34 --> s0 : you unlock and set Applied
+  s32 --> s41 : the scorer imports score 0
+  s26 --> s40 : the scorer imports score 0
+  s3 --> s2 : the scorer imports score 0 or<br/>above 0
+  s20 --> s5 : you import Chat scores with<br/>apply-status (Apply)
+  s20 --> s37 : you import Chat scores with<br/>apply-status (Skip) or you<br/>drop the old score CSV (score<br/>0)
+  s20 --> s14 : you run reset-scores
+  s0 --> s21 : you open Analytics
+  s41 --> s9 : you import Chat scores with<br/>apply-status (Apply)
+  s41 --> s19 : you run reset-scores
+  s40 --> s8 : you import Chat scores with<br/>apply-status (Apply)
+  s40 --> s18 : you run reset-scores
+  s27 --> s41 : you drop the old score CSV<br/>(score 0)
+  s23 --> s40 : you drop the old score CSV<br/>(score 0)
+  s23 --> s33 : you drop the old score CSV<br/>(score above 0)
+  s39 --> s7 : you import Chat scores with<br/>apply-status (Apply)
+  s39 --> s16 : you run reset-scores
+  s38 --> s6 : you import Chat scores with<br/>apply-status (Apply)
+  s38 --> s15 : you run reset-scores
+  s28 --> s39 : you drop the old score CSV<br/>(score 0)
+  s24 --> s38 : you drop the old score CSV<br/>(score 0)
+  s24 --> s30 : you drop the old score CSV<br/>(score above 0)
+  s20 --> s29 : you drop the old score CSV<br/>(score above 0)
+  class s0 group4
+  class s1 group4
+  class s2 group4
+  class s3 group4
+  class s4 group0
+  class s5 group0Wrong
+  class s6 group0Wrong
+  class s7 group0Wrong
+  class s8 group0Wrong
+  class s9 group0Wrong
+  class s10 group4
+  class s11 group4
+  class s12 group4
+  class s13 group0
+  class s14 group0Wrong
+  class s15 group0Wrong
+  class s16 group0Wrong
+  class s17 group0
+  class s18 group0Wrong
+  class s19 group0Wrong
+  class s20 group4
+  class s21 group4Wrong
+  class s22 group0
+  class s23 group3
+  class s24 group3
+  class s25 group3
+  class s26 group3
+  class s27 group1
+  class s28 group1
+  class s29 group1Wrong
+  class s30 group1Wrong
+  class s31 group1
+  class s32 group1
+  class s33 group1Wrong
+  class s34 group5
+  class s35 group5
+  class s36 group2
+  class s37 group2Wrong
+  class s38 group2Wrong
+  class s39 group2Wrong
+  class s40 group2Wrong
+  class s41 group2Wrong

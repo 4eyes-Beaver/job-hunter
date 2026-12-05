@@ -1,0 +1,37 @@
+flowchart LR
+  subgraph JOS["job-ops-system (UI repo)"]
+    UI["React UI<br/>vite :5173 dev / :4173 preview"]
+    PROXY["vite proxy /api<br/>JOB_API_URL (default http://127.0.0.1:8000)<br/>or VITE_API_BASE_URL"]
+    LS[("localStorage<br/>settings, theme")]
+    UI --> PROXY
+    UI --> LS
+  end
+  subgraph JH["job_hunter (github_safe)"]
+    API["api.py FastAPI<br/>uvicorn :8000"]
+    ORCH["orchestrator.py<br/>run all: scrape, export, score, import, archive"]
+    SCR["job_scraper.py<br/>Seek, LinkedIn, Indeed, eFC"]
+    JEV["jev_scorer.py + jev_key.py"]
+    DB["job_db.py JobDB<br/>only DB writer"]
+    ST["app.py Streamlit<br/>(optional, same DB)"]
+    PK["exports/packs, logs/<br/>(checkout-relative)"]
+    API --> ORCH --> SCR --> DB
+    ORCH --> JEV --> DB
+    ORCH --> PK
+    JEV --> PK
+    API --> DB
+    ST --> DB
+  end
+  subgraph LO["local_only (never uploaded)"]
+    SQL[("database/jobs.sqlite<br/>JOB_DB_PATH")]
+    KEY["secrets/typesafe_key<br/>TYPESAFE_KEY_FILE"]
+    CV["generate_cv.py<br/>backlog: not routed (BACKLOG.md)"]
+    UNUSED["Master_Resume.json, score_prompt.md,<br/>fit prompt, docs, exports ...<br/>not read"]
+  end
+  ENV[".env.local in github_safe<br/>JOB_DB_PATH, TYPESAFE_KEY_FILE"]
+  PROXY -->|HTTP /api| API
+  ENV -.-> DB
+  ENV -.-> JEV
+  DB --> SQL
+  JEV -->|reads key| KEY
+  JEV -->|HTTPS| TS["TypeSafe JEV API"]
+  SCR -->|HTTPS| BOARDS["job boards"]

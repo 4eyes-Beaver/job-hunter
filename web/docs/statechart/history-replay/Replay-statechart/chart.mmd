@@ -1,0 +1,43 @@
+---
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  %% second model (fix): the fix
+  classDef plainFixed fill:#f4f6f7,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group0 fill:#e5e8e8,stroke:#737474,color:#1b2631
+  classDef group1 fill:#d6eaf8,stroke:#6b757c,color:#1b2631
+  classDef group1Fixed fill:#d6eaf8,stroke:#1e8449,stroke-width:4px,color:#145a32
+  classDef group2 fill:#fdebd0,stroke:#7f7668,color:#1b2631
+  classDef group2Fixed fill:#fdebd0,stroke:#1e8449,stroke-width:4px,color:#145a32
+  state "Legend" as legend {
+    state "Off" as legendGroup0
+    state "Playing" as legendGroup1
+    state "Paused" as legendGroup2
+    state "Fixed or new with the fix" as legendFixed
+  }
+  class legendGroup0 group0
+  class legendGroup1 group1
+  class legendGroup2 group2
+  class legendFixed plainFixed
+  state "Paused · call 1 of 2" as s0
+  state "Paused · call 2 of 2 ·<br/>moved off call 1" as s1
+  state "Playing · call 1 of 0 (not<br/>in the batch)" as s2
+  state "Playing · call 1 of 2" as s3
+  state "Replay off" as s4
+  state "Replay off · no calls" as s5
+  [*] --> s4
+  s4 --> s3 : you press Replay
+  s3 --> s0 : you press Pause or Previous<br/>call
+  s3 --> s2 : the batch changes to 0 calls
+  s0 --> s1 : after 2.4 s, the replay timer<br/>fires
+  s3 --> s5 : with the fix, the batch<br/>changes to 0 calls
+  s0 --> s0 : with the fix, after 2.4 s, the<br/>replay timer fires
+  class s0 group2
+  class s1 group2Fixed
+  class s2 group1Fixed
+  class s3 group1
+  class s4 group0
+  class s5 group0

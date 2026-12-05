@@ -1,0 +1,49 @@
+---
+title: "Job status in the register, bug 6"
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  classDef plainWrong fill:#f4f6f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group0 fill:#eef2f7,stroke:#77797c,color:#1b2631
+  classDef group0Path fill:#eef2f7,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  classDef group2 fill:#f1f1f1,stroke:#797979,color:#1b2631
+  classDef group2Wrong fill:#f1f1f1,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group4 fill:#dff3e4,stroke:#707a72,color:#1b2631
+  classDef group4Path fill:#dff3e4,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  state "Legend" as legend {
+    state "Not reviewed" as legendGroup0
+    state "Skipped by JEV or you" as legendGroup2
+    state "Application live" as legendGroup4
+    state "Breaks a rule" as legendWrong
+  }
+  class legendGroup0 group0
+  class legendGroup2 group2
+  class legendGroup4 group4
+  class legendWrong plainWrong
+  state "Applied, over 14 days" as s0
+  state "Applied, under 14 days" as s1
+  state "Applied, under 14 days,<br/>scoring in progress" as s2
+  state "New" as s3
+  state "New, scoring in progress" as s4
+  state "No Reply after applied" as s5
+  state "Not in the register" as s6
+  state "Skip, Applied stamp over<br/>14 days old, you had<br/>marked Applied" as s7
+  [*] --> s6
+  s6 --> s3 : 1. the scrape finds the<br/>listing
+  s3 --> s4 : 2. you click Auto-score
+  s1 --> s0 : 5. 14 days pass
+  s4 --> s2 : 3. you click Applied
+  s0 --> s5 : 6. you open Analytics
+  s2 --> s1 : 4. the scorer imports score 0
+  s5 --> s7 : 7. you drop the old score CSV<br/>(score 0)
+  class s0 group4Path
+  class s1 group4Path
+  class s2 group4Path
+  class s3 group0Path
+  class s4 group0Path
+  class s5 group4Path
+  class s6 group0Path
+  class s7 group2Wrong

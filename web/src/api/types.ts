@@ -1,0 +1,58 @@
+import type { components } from "./schema";
+
+type S = components["schemas"];
+
+export type JobRow = S["JobRow"];
+export type JobDetail = S["JobDetail"];
+export type JobPage = S["JobPage"];
+export type JobKey = S["JobKey"];
+export type DeskStatus = S["DeskStatus"];
+export type Meta = S["Meta"];
+export type Facets = S["Facets"];
+export type StatusCounts = S["StatusCounts"];
+export type Criterion = S["Criterion"];
+export type Evidence = S["Evidence"];
+export type HistoryEvent = S["HistoryEvent"];
+export type BulkStatusResult = S["BulkStatusResult"];
+export type Moved = S["Moved"];
+export type Kept = S["Kept"];
+export type BulkItem = S["BulkItem"];
+export type Conflict = S["Conflict"];
+export type Analytics = S["Analytics"];
+export type Bucket = S["Bucket"];
+export type TrackerRow = S["TrackerRow"];
+export type Run = S["RunOut"];
+export type RunState = Run["state"];
+export type RunStartBody = S["RunStartBody"];
+export type PackPreview = S["PackPreview"];
+export type Stream = S["Stream"];
+export type LogTail = S["LogTail"];
+export type ScoringOverview = S["ScoringOverview"];
+export type EvalSplit = S["EvalSplit"];
+export type ImportResult = S["ImportResult"];
+export type ScoresImportResult = S["ScoresImportResult"];
+export type PromoteResult = S["PromoteResult"];
+export type RunCheck = S["RunCheck"];
+export type RunHealth = S["RunHealth"];
+export type RunEvent = S["RunEvent"];
+export type RunEvents = S["RunEvents"];
+export type Integrity = S["Integrity"];
+export type JobFlag = S["JobFlag"];
+export type Severity = RunCheck["severity"];
+export type Status = JobRow["status"];
+export type Lock = NonNullable<JobRow["lock"]>;
+export type Decision = NonNullable<JobRow["jev_decision"]>;
+export type Unlock = S["BulkStatusBody"]["unlock"];
+export type JobsQuery = NonNullable<
+  import("./schema").operations["jobs_v2_api_jobs_v2_get"]["parameters"]["query"]
+>;
+export type SortKey = NonNullable<JobsQuery["sort"]>;
+export type JevCall = S["JevCall"];
+export type JevCallPage = S["JevCallPage"];
+export type JevCallDetail = S["JevCallDetail"];
+export type JevQuestion = S["JevQuestion"];
+export type JevRunCalls = S["JevRunCalls"];
+export type CallKind = JevCall["call_kind"];
+export type Impact = S["Impact"];
+export type FollowUpBody = S["FollowUpBody"];
+export type Funnel = S["Funnel"];

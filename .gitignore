@@ -1,0 +1,55 @@
+# Defense in depth. This tree should already be clean.
+.env
+*.env
+*.sqlite
+*.sqlite.bak*
+*.sqlite-journal
+*job_hunt.bat
+job.csv
+jobs.json
+scores.json
+Master_Resume.json
+*.docx
+Criteria/
+exports/
+database/jobs.sqlite
+database/jobs.sqlite.*
+database/jobs.json
+database/scores.json
+database/deepseek_review_debug.jsonl
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets: any env file, including .env_jev (a live key was committed before this entry existed)
+.env*
+# Run logs written by pipeline.py run-all and the UI
+logs/
+database/jobs.sqlite-shm
+database/jobs.sqlite-wal
+
+# Key files. Never commit a key.
+.ak
+*.ak
+# Run logs: one per run, next to the database (run_log.py). Local only.
+run_logs/
+database/run_logs/
+
+# CodeGraph local index. Do not commit.
+.codegraph/
+
+# Local UI screenshots (real job-register rows). Do not commit.
+docs/screenshots/
+
+# Archived pre-change files (local reference only)
+OLD/
+
+
+# Personal files and local data (never upload)
+assets/
+local_only/
+db_review.txt
+memory.md
+graft/

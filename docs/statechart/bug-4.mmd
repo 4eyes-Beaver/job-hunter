@@ -1,0 +1,40 @@
+---
+title: "Job status in the register, bug 4"
+config:
+  markdownAutoWrap: false
+  state:
+    useMaxWidth: false
+---
+stateDiagram-v2
+  classDef plainWrong fill:#f4f6f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group0 fill:#eef2f7,stroke:#77797c,color:#1b2631
+  classDef group0Wrong fill:#eef2f7,stroke:#c0392b,stroke-width:4px,color:#7b241c
+  classDef group0Path fill:#eef2f7,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  classDef group4 fill:#dff3e4,stroke:#707a72,color:#1b2631
+  classDef group4Path fill:#dff3e4,stroke:#1f3a93,stroke-width:4px,color:#1b2631
+  state "Legend" as legend {
+    state "Not reviewed" as legendGroup0
+    state "Application live" as legendGroup4
+    state "Breaks a rule" as legendWrong
+  }
+  class legendGroup0 group0
+  class legendGroup4 group4
+  class legendWrong plainWrong
+  state "Applied, over 14 days" as s0
+  state "Applied, under 14 days" as s1
+  state "New" as s2
+  state "New, Applied stamp over 14<br/>days old, you had marked<br/>Applied" as s3
+  state "No Reply after applied" as s4
+  state "Not in the register" as s5
+  [*] --> s5
+  s5 --> s2 : 1. the scrape finds the<br/>listing
+  s2 --> s1 : 2. you click Applied
+  s1 --> s0 : 3. 14 days pass
+  s0 --> s4 : 4. you open Analytics
+  s4 --> s3 : 5. you run reset-scores
+  class s0 group4Path
+  class s1 group4Path
+  class s2 group0Path
+  class s3 group0Wrong
+  class s4 group4Path
+  class s5 group0Path

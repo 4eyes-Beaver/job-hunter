@@ -1,0 +1,92 @@
+{
+  "view": "customer",
+  "second": {
+    "role": "fix",
+    "label": "the fix",
+    "lacks": []
+  },
+  "modelStates": 427,
+  "modelTransitions": 878,
+  "chartStates": 62,
+  "chartTransitions": 195,
+  "chartStatus": {
+    "works": 24,
+    "wrong": 0,
+    "fixed": 38,
+    "mixed": 0,
+    "after": 0,
+    "worse": 0
+  },
+  "mixedStatus": [],
+  "chartGroups": [
+    {
+      "name": "Settled",
+      "color": "#d1f2eb",
+      "states": 8
+    },
+    {
+      "name": "Change pending",
+      "color": "#fdebd0",
+      "states": 23
+    },
+    {
+      "name": "API down",
+      "color": "#f2d7d5",
+      "states": 31
+    }
+  ],
+  "mixedGroups": [],
+  "regions": {
+    "drawn": false,
+    "why": "63 region states are not fewer than the 62 flat states"
+  },
+  "classes": [
+    {
+      "n": 1,
+      "end": "Row: Watch · nothing pending · undo 0 deep · API down",
+      "invariant": "FailedUndoKept",
+      "rule": "An undo that fails leaves its change on the undo stack, so I can try again.",
+      "cause": "an undo failed and its change left the undo stack",
+      "readerSteps": 6,
+      "modelSteps": 7,
+      "counterexamples": 49,
+      "lastSteps": [
+        "a request fails"
+      ],
+      "startsHere": false,
+      "fix": "Row: Watch · 1 change pending · undo 1 deep"
+    },
+    {
+      "n": 2,
+      "end": "Row: Watch · nothing pending · undo 0 deep",
+      "invariant": "UndoAllRestores",
+      "rule": "When I have undone every change and nothing is pending, the row is back where it started.",
+      "cause": "every change was undone, but the row is not back where it started",
+      "readerSteps": 12,
+      "modelSteps": 13,
+      "counterexamples": 4,
+      "lastSteps": [
+        "the undo's response arrives"
+      ],
+      "startsHere": false,
+      "fix": "Row: New · 2 changes pending · undo 0 deep"
+    }
+  ],
+  "codeLike": [],
+  "uncited": {
+    "Triage.tla": [
+      {
+        "line": 39,
+        "action": "ServerApplies",
+        "condition": "apiUp"
+      },
+      {
+        "line": 53,
+        "action": "RequestFails",
+        "condition": "~apiUp"
+      }
+    ],
+    "TriageFixed.tla": []
+  },
+  "brokenProperties": []
+}

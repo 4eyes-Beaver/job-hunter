@@ -1,0 +1,77 @@
+/*
+ * Design tokens: "Ops Deck" (mission control). Dark is the default; light is the Ledger
+ * palette. Switch with <html data-theme="dark|light">.
+ *
+ * Text rule: --dim is the floor for any text. --mute is for hairlines and icons only.
+ * tests/contrast.test.ts checks every text pair (4.5:1) and every control border (3:1).
+ * Role rule: one accent hue (the Job Ops cyan) for your decision and the active item.
+ *   --selected  the selected or active item only (nav, tab, chip, open row, current step, the JEV node)
+ *   --action    what you can press or follow: primary buttons, links, checkboxes (a lighter step of the same cyan)
+ *   --data      a chart series, never a state
+ *   --ok        accept, done, healthy      --amber  needs you      --fail  broken (never a reject)
+ *   reject, Skip, Passed and Rejected are neutral (--ink, --dim): a "no" is not an error.
+ *   --line-strong  borders of controls and cards that need to be seen: 3:1 on every surface
+ *   --line      hairlines and dividers only (under 3:1 by design)
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060a12;
+  --rail: #070d18;
+  --panel: #0b1322;
+  --card: #0e182a;
+  --card-2: #122036;
+  --line: #182740;
+  --line-strong: #5b7192;
+  --ink: #e7eef8;
+  --dim: #94a6bf;
+  --mute: #6f84a3;
+  --selected: #3ee0ff;
+  --selected-ink: #021318;
+  --action: #8beaff;
+  --action-ink: #021318;
+  --data: #3ee0ff;
+  --violet: #b9a0ff;
+  --gold: #f3d7a1;
+  --amber: #ffb547;
+  --ok: #3ddc8f;
+  --ok-ink: #03170d;
+  --fail: #ff6f86;
+  --bar: #94a6bf;
+  --focus: #3ee0ff;
+  --row-hover: #0d1626;
+  --row-selected: #0f2034;
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+  --scan: rgb(255 255 255 / 0.028);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --rail: #eef1f5;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card-2: #eef1f5;
+  --line: #d3dae3;
+  --line-strong: #78859a;
+  --ink: #111a24;
+  --dim: #4d5866;
+  --mute: #9aa5b2;
+  --selected: #0b6b8c;
+  --selected-ink: #ffffff;
+  --action: #085a76;
+  --action-ink: #ffffff;
+  --data: #0b6b8c;
+  --violet: #6a3fc4;
+  --gold: #7a5a12;
+  --amber: #9a5800;
+  --ok: #1b7a43;
+  --ok-ink: #ffffff;
+  --fail: #b3204a;
+  --bar: #6b7684;
+  --focus: #0b6b8c;
+  --row-hover: #f0f4f8;
+  --row-selected: #e3f1f6;
+  --shadow: 0 8px 30px rgb(17 26 36 / 0.12);
+  --scan: rgb(0 0 0 / 0);
+}
